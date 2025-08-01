@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xhaubii - WeekendLeague Service</title>
+    <style>
+        :root {
+            --main-color: #ff66b3;
+            --dark-color: #cc528f;
+            --light-color: #ffb3da;
+            --bg-color: #1a1a1a;
+            --text-color: #f0f0f0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(to right, #000000, var(--dark-color), #000000);
+            padding: 1rem 0;
+            text-align: center;
+            border-bottom: 3px solid var(--main-color);
+        }
+        
+        .logo {
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 1rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem;
+            background-color: rgba(0,0,0,0.7);
+        }
+        
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--main-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .stream-times, .about-section, .impressum-section {
+            background-color: rgba(0,0,0,0.7);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--main-color);
+            margin-bottom: 2rem;
+        }
+        
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .service-card {
+            background-color: rgba(0,0,0,0.7);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-top: 3px solid var(--main-color);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-card h3 {
+            color: var(--main-color);
+            margin-top: 0;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            color: var(--light-color);
+        }
+        
+        .total-price {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            color: var(--main-color);
+            font-weight: bold;
+        }
+        
+        .btn {
+            background-color: var(--main-color);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--dark-color);
+        }
+        
+        .social-container {
+            background: rgba(0,0,0,0.7);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border-top: 3px solid var(--main-color);
+            text-align: center;
+        }
+
+        .social-title {
+            color: var(--main-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: transform 0.3s;
+            width: 80px;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            color: var(--main-color);
+        }
+
+        .social-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--main-color);
+        }
+
+        .social-name {
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: rgba(0,0,0,0.8);
+            margin-top: 2rem;
+            border-top: 1px solid var(--main-color);
+        }
+        
+        select {
+            background-color: #333;
+            color: white;
+            border: 1px solid var(--main-color);
+            padding: 0.5rem;
+            border-radius: 4px;
+            margin: 0.5rem 0;
+            width: 100%;
+        }
+        
+        .contact-info {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: rgba(0,0,0,0.5);
+            border-radius: 8px;
+        }
+        
+        .division-selector {
+            margin: 1rem 0;
+        }
+        
+        /* Warenkorb Stile */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            z-index: 1000;
+            transition: right 0.3s;
+            padding: 1.5rem;
+            box-sizing: border-box;
+            overflow-y: auto;
+            border-left: 3px solid var(--main-color);
+        }
+        
+        .cart-overlay.show {
+            right: 0;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--main-color);
+            padding-bottom: 1rem;
+        }
+        
+        .cart-items {
+            margin-bottom: 1.5rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #333;
+        }
+        
+        .cart-item-details {
+            flex-grow: 1;
+        }
+        
+        .cart-item-price {
+            display: flex;
+            align-items: center;
+        }
+        
+        .remove-item {
+            color: var(--main-color);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 1rem;
+            padding: 0.2rem 0.5rem;
+        }
+        
+        .remove-item:hover {
+            color: var(--dark-color);
+        }
+        
+        .cart-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 1rem;
+            color: var(--main-color);
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-icon {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--main-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--dark-color);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="cart-icon" id="cart-icon">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cart-count">0</span>
+    </div>
+    
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-header">
+            <h2>Dein Warenkorb</h2>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Warenkorb Items werden hier eingefügt -->
+        </div>
+        <div class="cart-total" id="cart-total">
+            Gesamt: 0€
+        </div>
+        <button class="btn" style="width: 100%;" id="checkout-btn">Zur Kasse gehen</button>
+    </div>
+
+    <header>
+        <img src="X_HAUBII_Fuball-Logo-removebg-preview.png" alt="Xhaubii Logo" class="logo">
+        <h1>WeekendLeague & Division Rivals Service</h1>
+    </header>
+    
+    <nav>
+        <a href="#services">Services</a>
+        <a href="#streamtimes">Streamingzeiten</a>
+        <a href="#about">Über mich</a>
+        <a href="#contact">Kontakt</a>
+        <a href="#impressum">Impressum</a>
+    </nav>
+    
+    <div class="container">
+        <section id="streamtimes" class="stream-times">
+            <h2>Streamingzeiten</h2>
+            <p><strong>MONTAG</strong> - 19:30</p>
+            <p><strong>DIENSTAG</strong> - 19:30</p>
+            <p><strong>MITTWOCH</strong> - 19:30</p>
+            <p><strong>DONNERSTAG</strong> - PAUSE</p>
+            <p><strong>FREITAG</strong> - 18:30</p>
+            <p><strong>SAMSTAG</strong> - 08:00 und 18:30</p>
+            <p><strong>SONNTAG</strong> - 08:00 und 18:30</p>
+        </section>
+        
+        <section id="about" class="about-section">
+            <h2>Über mich</h2>
+            <p><strong>Name:</strong> Haubii</p>
+            <p><strong>Wohnort:</strong> Rotterdam</p>
+            <p><strong>Nationalität:</strong> Deutsch</p>
+            <p><strong>Alter:</strong> 22 Jahre</p>
+            <p>Moin Meister! Ich bin Haubii – leidenschaftlicher Gamer, Content Creator und stolzer Gründer der Haubiiarmy. Ich komme aus dem beschaulichen Haubihausen.</p>
+            <p>Mein Herz schlägt vor allem für FIFA, das ich als mein Main Game täglich mit voller Leidenschaft spiele. In den letzten Jahren durfte ich bereits über 100 zufriedene Kunden mit Coaching, Content oder Gameplay begeistern – und es werden täglich mehr.</p>
+            <p>Wenn du Bock hast auf authentischen Content, ehrliche Vibes und eine starke Community, dann werde Teil der Haubiiarmy. Ich freu mich auf dich! 😊</p>
+        </section>
+        
+        <section id="services">
+            <h2>Meine Services</h2>
+            <div class="services">
+                <div class="service-card">
+                    <h3>WeekendLeague Service</h3>
+                    <p>Professionelles Absolvieren deiner WeekendLeague mit maximalen Belohnungen.</p>
+                    <div class="price">120€</div>
+                    <button class="btn add-to-cart" data-service="WeekendLeague Service" data-price="120">In den Warenkorb</button>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Division Rivals Service</h3>
+                    <p>Effizientes Ranking in Division Rivals für bessere wöchentliche Belohnungen.</p>
+                    <div class="price">40€ pro Division</div>
+                    
+                    <div class="division-selector">
+                        <label for="current-division">Aktuelle Division:</label>
+                        <select id="current-division">
+                            <option value="10">Division 10 (Anfänger)</option>
+                            <option value="9">Division 9</option>
+                            <option value="8">Division 8</option>
+                            <option value="7">Division 7</option>
+                            <option value="6">Division 6</option>
+                            <option value="5">Division 5</option>
+                            <option value="4">Division 4</option>
+                            <option value="3">Division 3</option>
+                            <option value="2">Division 2</option>
+                            <option value="1">Division 1</option>
+                            <option value="elite">Elite Division (Pro)</option>
+                        </select>
+                        
+                        <label for="target-division">Ziel Division:</label>
+                        <select id="target-division">
+                            <option value="elite">Elite Division (Pro)</option>
+                            <option value="1">Division 1</option>
+                            <option value="2">Division 2</option>
+                            <option value="3">Division 3</option>
+                            <option value="4">Division 4</option>
+                            <option value="5">Division 5</option>
+                            <option value="6">Division 6</option>
+                            <option value="7">Division 7</option>
+                            <option value="8">Division 8</option>
+                            <option value="9">Division 9</option>
+                            <option value="10">Division 10 (Anfänger)</option>
+                        </select>
+                        
+                        <div class="total-price" id="division-price">Gesamtpreis: 0€</div>
+                    </div>
+                    <button class="btn" id="division-btn">In den Warenkorb</button>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Cup Service</h3>
+                    <p>Gewinne spezielle Cups und erhalte exklusive Belohnungen.</p>
+                    <p>Nur auf Anfrage über Social Media</p>
+                    <button class="btn" id="cup-service-btn">Kontakt aufnehmen</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" class="contact-info">
+            <h2>Kontakt & Bezahlung</h2>
+            <p><strong>PayPal:</strong> <a href="mailto:fynn.leidlein@gmail.com" style="color: var(--main-color);">fynn.leidlein@gmail.com</a></p>
+            <p>Bei Fragen oder speziellen Anfragen kontaktiere mich gerne über meine Social Media Kanäle:</p>
+            
+            <div class="social-container">
+                <h3 class="social-title">Folge mir auf</h3>
+                <div class="social-links">
+                    <a href="https://www.twitch.tv/xhaubii" target="_blank" class="social-link">
+                        <i class="fab fa-twitch social-icon"></i>
+                        <span class="social-name">Twitch</span>
+                    </a>
+                    <a href="https://www.instagram.com/xhaubii/" target="_blank" class="social-link">
+                        <i class="fab fa-instagram social-icon"></i>
+                        <span class="social-name">Instagram</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@xhaubii?lang=de-DE" target="_blank" class="social-link">
+                        <i class="fab fa-tiktok social-icon"></i>
+                        <span class="social-name">TikTok</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="impressum" class="impressum-section">
+            <h2>Impressum</h2>
+            <p><strong>Angaben gemäß § 5 TMG:</strong></p>
+            <p>Fynn Leidlein<br>
+            Haubiiarmy<br>
+            Am Thürlein 11a<br>
+            97788 Neuendorf<br>
+            Deutschland</p>
+            
+            <p><strong>Kontakt:</strong><br>
+            E-Mail: <a href="mailto:fynn.leidlein@gmail.com" style="color: var(--main-color);">fynn.leidlein@gmail.com</a></p>
+            
+            <p><strong>Haftungsausschluss:</strong></p>
+            <p>Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann ich jedoch keine Gewähr übernehmen.</p>
+            
+            <p><strong>Urheberrecht:</strong></p>
+            <p>Die durch mich erstellten Inhalte und Werke auf dieser Website unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen meiner schriftlichen Zustimmung.</p>
+            
+            <p><strong>Hinweis zu Dienstleistungen:</strong></p>
+            <p>Die angebotenen Dienstleistungen (WeekendLeague, Division Rivals und Cup Services) sind digitale Dienstleistungen im Bereich des Gamings. Es handelt sich nicht um Glücksspiel oder Wetten im rechtlichen Sinne.</p>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Xhaubii / Haubiiarmy. Alle Rechte vorbehalten. | <a href="#impressum" style="color: var(--main-color);">Impressum</a></p>
+    </footer>
+    
+    <!-- Font Awesome für Social Media Icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    
+    <script>
+        // Division Rivals Preisberechnung - KORRIGIERTE VERSION
+        const currentDivision = document.getElementById('current-division');
+        const targetDivision = document.getElementById('target-division');
+        const divisionPrice = document.getElementById('division-price');
+        const divisionBtn = document.getElementById('division-btn');
+        
+        // Divisionen in der richtigen Reihenfolge (schlechteste zuerst)
+        const divisions = ["10", "9", "8", "7", "6", "5", "4", "3", "2", "1", "elite"];
+        
+        function calculateDivisionPrice() {
+            const currentIndex = divisions.indexOf(currentDivision.value);
+            const targetIndex = divisions.indexOf(targetDivision.value);
+            
+            if (currentIndex === -1 || targetIndex === -1 || targetIndex <= currentIndex) {
+                divisionPrice.textContent = "Ungültige Auswahl - Ziel muss besser sein";
+                divisionBtn.disabled = true;
+                return;
+            }
+            
+            const divisionCount = targetIndex - currentIndex;
+            const totalPrice = divisionCount * 40;
+            
+            divisionPrice.textContent = `Gesamtpreis: ${totalPrice}€ (${divisionCount} Divisionen)`;
+            divisionBtn.disabled = false;
+        }
+
+        // Initiale Werte setzen
+        currentDivision.selectedIndex = 0; // Division 10
+        targetDivision.selectedIndex = 0; // Elite
+        calculateDivisionPrice();
+
+        // Warenkorb Funktionalität
+        const cartIcon = document.getElementById('cart-icon');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const closeCart = document.getElementById('close-cart');
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        const cartCount = document.getElementById('cart-count');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        
+        let cart = [];
+        
+        // Warenkorb anzeigen/verstecken
+        cartIcon.addEventListener('click', () => {
+            cartOverlay.classList.add('show');
+        });
+        
+        closeCart.addEventListener('click', () => {
+            cartOverlay.classList.remove('show');
+        });
+        
+        // Artikel zum Warenkorb hinzufügen
+        function addToCart(service, price, details = '') {
+            cart.push({
+                service,
+                price,
+                details
+            });
+            
+            updateCart();
+            cartOverlay.classList.add('show');
+        }
+        
+        // Warenkorb aktualisieren
+        function updateCart() {
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                total += item.price;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-details">
+                        <strong>${item.service}</strong>
+                        ${item.details ? `<div>${item.details}</div>` : ''}
+                    </div>
+                    <div class="cart-item-price">
+                        ${item.price}€
+                        <button class="remove-item" data-index="${index}">×</button>
+                    </div>
+                `;
+                
+                cartItems.appendChild(cartItem);
+            });
+            
+            // Event Listener für Lösch-Buttons hinzufügen
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    cart.splice(index, 1);
+                    updateCart();
+                });
+            });
+            
+            cartTotal.textContent = `Gesamt: ${total}€`;
+            cartCount.textContent = cart.length;
+        }
+        
+        // WeekendLeague Service
+        document.querySelector('.add-to-cart').addEventListener('click', () => {
+            addToCart('WeekendLeague Service', 120);
+        });
+        
+        // Division Rivals Service
+        divisionBtn.addEventListener('click', () => {
+            const currentDiv = currentDivision.options[currentDivision.selectedIndex].text;
+            const targetDiv = targetDivision.options[targetDivision.selectedIndex].text;
+            const currentIndex = divisions.indexOf(currentDivision.value);
+            const targetIndex = divisions.indexOf(targetDivision.value);
+            
+            if (currentIndex === -1 || targetIndex === -1 || targetIndex <= currentIndex) {
+                alert("Ungültige Auswahl - Ziel muss besser sein als aktuelle Division");
+                return;
+            }
+            
+            const divisionCount = targetIndex - currentIndex;
+            const totalPrice = divisionCount * 40;
+            
+            addToCart(
+                'Division Rivals Service', 
+                totalPrice,
+                `Von ${currentDiv} zu ${targetDiv} (${divisionCount} Divisionen)`
+            );
+        });
+        
+        // Cup Service
+        document.getElementById('cup-service-btn').addEventListener('click', () => {
+            alert('Bitte kontaktiere mich über Social Media für den Cup Service!');
+        });
+        
+        // Zur Kasse gehen
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Dein Warenkorb ist leer!');
+                return;
+            }
+            
+            let message = "Vielen Dank für deine Bestellung!\n\n";
+            let total = 0;
+            
+            cart.forEach(item => {
+                message += `- ${item.service} ${item.details || ''}: ${item.price}€\n`;
+                total += item.price;
+            });
+            
+            message += `\nGesamtbetrag: ${total}€\n\n`;
+            message += `Bitte überweise den Betrag an: fynn.leidlein@gmail.com\n`;
+            message += `Vergiss nicht deine Kontaktdaten in der PayPal-Nachricht anzugeben!\n\n`;
+            message += `Ich werde mich schnellstmöglich bei dir melden.`;
+            
+            alert(message);
+            cart = [];
+            updateCart();
+            cartOverlay.classList.remove('show');
+        });
+    </script>
+</body>
+</html>
